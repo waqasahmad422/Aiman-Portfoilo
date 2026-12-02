@@ -1,8 +1,10 @@
+import { ChevronDown } from 'lucide-react'
 import { img, profile } from '../data'
 
 export default function Hero() {
   return (
     <section id="home" className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pb-16 pt-24">
+      <div aria-hidden className="absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'radial-gradient(circle, rgba(183,121,155,.5), rgba(152,87,126,.15) 45%, transparent 68%)' }} />
       <h1 className="sr-only">Portfolio — {profile.name}, Graphic Designer and Video Editor</h1>
       {/* mobile */}
       <div aria-hidden className="font-display text-[26vw] leading-[.85] tracking-wide md:hidden">PORTFOLIO</div>
@@ -27,6 +29,7 @@ export default function Hero() {
           <a href="#contact" className="btn btn-ghost">Contact Me</a>
         </div>
       </div>
+      <button onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' })} aria-label="Scroll down" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 animate-bounce rounded-full border border-white/30 p-2 text-white/80 hover:bg-white/10 sm:block"><ChevronDown size={20} /></button>
     </section>
   )
 }

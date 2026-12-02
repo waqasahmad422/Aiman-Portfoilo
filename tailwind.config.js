@@ -17,9 +17,11 @@ export default {
       keyframes: {
         float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
         drift: { to: { strokeDashoffset: '-600' } },
+        fadeup: { from: { opacity: '0', transform: 'translateY(14px)' }, to: { opacity: '1', transform: 'none' } },
+        marquee: { to: { transform: 'translateX(-50%)' } },
         twinkle: { '0%,100%': { opacity: '.15' }, '50%': { opacity: '.8' } },
       },
-      animation: { float: 'float 7s ease-in-out infinite', drift: 'drift 40s linear infinite', twinkle: 'twinkle 5s ease-in-out infinite' },
+      animation: { fadeup: 'fadeup .6s ease-out both', marquee: 'marquee 35s linear infinite', float: 'float 7s ease-in-out infinite', drift: 'drift 40s linear infinite', twinkle: 'twinkle 5s ease-in-out infinite' },
     },
   },
   plugins: [],

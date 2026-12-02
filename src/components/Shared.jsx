@@ -50,26 +50,44 @@ export function Background() {
   )
 }
 
-// Simple original software marks (SVG) so they stay crisp at any size.
+// Software marks redrawn in the portfolio palette only (plum, mauve, pink, white).
 export function SkillIcon({ id }) {
-  const sq = (c1, c2, t) => (
+  const sq = (back, t) => (
     <svg viewBox="0 0 100 100" className="h-20 w-20">
-      <rect x="22" y="6" width="72" height="72" rx="10" fill={c2} />
-      <rect x="6" y="22" width="72" height="72" rx="10" fill={c1} />
-      <text x="42" y="70" textAnchor="middle" fontFamily="Poppins,sans-serif" fontWeight="600" fontSize="38" fill={c2}>{t}</text>
+      <rect x="22" y="6" width="72" height="72" rx="10" fill={back} />
+      <rect x="6" y="22" width="72" height="72" rx="10" fill="#350D27" stroke="#E9D6E2" strokeOpacity=".35" />
+      <text x="42" y="70" textAnchor="middle" fontFamily="Poppins,sans-serif" fontWeight="600" fontSize="38" fill={back}>{t}</text>
     </svg>
   )
   switch (id) {
-    case 'ai': return sq('#330000', '#FF9A00', 'Ai')
-    case 'ps': return sq('#001E36', '#31C5F0', 'Ps')
-    case 'pr': return sq('#1F0030', '#EA77FF', 'Pr')
+    case 'ai': return sq('#B7799B', 'Ai')
+    case 'ps': return sq('#98577E', 'Ps')
+    case 'pr': return sq('#E9D6E2', 'Pr')
     case 'canva': return (
-      <svg viewBox="0 0 100 100" className="h-20 w-20"><defs><linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#00C4CC" /><stop offset=".55" stopColor="#2F8EF0" /><stop offset="1" stopColor="#7D2AE8" /></linearGradient></defs>
-        <circle cx="50" cy="50" r="46" fill="url(#cv)" /><text x="50" y="72" textAnchor="middle" fontFamily="Georgia,serif" fontStyle="italic" fontWeight="700" fontSize="62" fill="#fff">C</text></svg>)
+      <svg viewBox="0 0 100 100" className="h-20 w-20"><defs><linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E9D6E2" /><stop offset="1" stopColor="#98577E" /></linearGradient></defs>
+        <circle cx="50" cy="50" r="46" fill="url(#cv)" /><text x="50" y="72" textAnchor="middle" fontFamily="Georgia,serif" fontStyle="italic" fontWeight="700" fontSize="62" fill="#350D27">C</text></svg>)
     case 'corel': return (
-      <svg viewBox="0 0 100 100" className="h-20 w-20"><circle cx="50" cy="50" r="45" fill="none" stroke="#6AA121" strokeWidth="4" />
-        <path d="M50 16c-16 0-24 12-24 26 0 12 8 22 20 30h8c12-8 20-18 20-30 0-14-8-26-24-26z" fill="#6AA121" /><path d="M50 16v56M38 20c-6 14-4 34 8 52M62 20c6 14 4 34-8 52" stroke="#1d3a05" strokeWidth="2" fill="none" /><rect x="43" y="76" width="14" height="7" rx="2" fill="#6AA121" /></svg>)
+      <svg viewBox="0 0 100 100" className="h-20 w-20"><circle cx="50" cy="50" r="45" fill="none" stroke="#B7799B" strokeWidth="4" />
+        <path d="M50 16c-16 0-24 12-24 26 0 12 8 22 20 30h8c12-8 20-18 20-30 0-14-8-26-24-26z" fill="#E9D6E2" /><path d="M50 16v56M38 20c-6 14-4 34 8 52M62 20c6 14 4 34-8 52" stroke="#521D3C" strokeWidth="2" fill="none" /><rect x="43" y="76" width="14" height="7" rx="2" fill="#E9D6E2" /></svg>)
     default: return (
-      <svg viewBox="0 0 100 100" className="h-20 w-20"><path d="M18 26 58 8l24 8v68l-24 8-40-18z" fill="#EB3C00" /><path d="M58 8v84M18 26v48l40-12V30z" fill="none" /><path d="M42 36 58 31v38l-16-5z" fill="#8a1f00" opacity=".0" /><path d="M42 34 66 27v46l-24-7z" fill="#5a0d00" opacity=".55" /><path d="M18 74 58 92l24-8-40-14z" fill="#FF7A45" opacity=".8" /></svg>)
+      <svg viewBox="0 0 100 100" className="h-20 w-20"><path d="M18 26 58 8l24 8v68l-24 8-40-18z" fill="#B7799B" /><path d="M42 34 66 27v46l-24-7z" fill="#350D27" opacity=".75" /><path d="M18 74 58 92l24-8-40-14z" fill="#E9D6E2" opacity=".85" /></svg>)
   }
+}
+
+export function CountUp({ to, decimals = 0, suffix = '' }) {
+  const ref = useRef(null)
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      const t0 = performance.now()
+      const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); setV(to * (1 - Math.pow(1 - k, 3))); k < 1 && requestAnimationFrame(tick) }
+      requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [to])
+  return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>
 }

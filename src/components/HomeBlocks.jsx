@@ -1,17 +1,50 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { featured } from '../data'
-import { Reveal } from './Shared'
+import { Reveal, CountUp } from './Shared'
+import { services } from '../data'
 
 export function Stats() {
-  const s = [['3.88', 'CGPA out of 4.0'], ['8', 'Design services'], ['25+', 'Projects shown'], ['3', 'Languages spoken']]
+  const s = [[3.88, 2, '', 'CGPA out of 4.0'], [8, 0, '', 'Design services'], [25, 0, '+', 'Projects shown'], [3, 0, '', 'Languages spoken']]
   return (
     <section className="mx-auto max-w-7xl px-5 sm:px-8">
-      <Reveal className="glass grid grid-cols-2 divide-white/15 md:grid-cols-4 md:divide-x">
-        {s.map(([n, l]) => (
-          <div key={l} className="px-6 py-8 text-center"><p className="font-display text-6xl leading-none">{n}</p><p className="mt-2 text-sm font-light text-white/75">{l}</p></div>
+      <Reveal className="glass grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-white/15">
+        {s.map(([n, d, suf, l]) => (
+          <div key={l} className="px-6 py-8 text-center"><p className="font-display text-6xl leading-none text-grad"><CountUp to={n} decimals={d} suffix={suf} /></p><p className="mt-2 text-sm font-light text-white/75">{l}</p></div>
         ))}
       </Reveal>
+    </section>
+  )
+}
+
+export function Marquee() {
+  const words = [...services.map((s) => s[0]), 'Brand Identity', 'Motion & Cuts']
+  const row = [...words, ...words]
+  return (
+    <div aria-hidden className="overflow-hidden border-y border-white/10 bg-burgundy/30 py-5">
+      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-3xl tracking-widest text-white/80">
+        {row.map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-accent">✦</span></span>)}
+      </div>
+    </div>
+  )
+}
+
+export function Process() {
+  const steps = [['01', 'Discover', 'Understand the brand, audience and goal before a single shape is drawn.'], ['02', 'Concept', 'Sketch directions and pick the idea that communicates most clearly.'], ['03', 'Design', 'Build it with deliberate typography, color and layout, then refine the details.'], ['04', 'Deliver', 'Export production-ready files for social, print or web, with revisions as needed.']]
+  return (
+    <section className="section">
+      <Reveal className="mb-10"><p className="kicker">How I work</p><h2 className="mt-2 font-display text-6xl leading-none tracking-wide sm:text-7xl">My Creative Process</h2></Reveal>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([n, t, d], i) => (
+          <Reveal key={n} delay={i * 80}>
+            <div className="glass glass-hover h-full p-7">
+              <span className="font-display text-6xl leading-none text-accent/80">{n}</span>
+              <h3 className="mt-3 text-xl font-medium">{t}</h3>
+              <p className="mt-2 text-sm font-light leading-relaxed text-white/80">{d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }
