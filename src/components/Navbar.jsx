@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
-import { nav } from '../data'
+import { Menu, X, Linkedin, ArrowUpRight } from 'lucide-react'
+import { nav, profile } from '../data'
+import { Socials } from './Shared'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -13,26 +14,60 @@ export default function Navbar() {
     f(); window.addEventListener('scroll', f, { passive: true })
     return () => window.removeEventListener('scroll', f)
   }, [])
-  const cls = ({ isActive }) =>
-    `relative py-1 text-sm transition after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-white after:transition-all ${isActive ? 'text-white after:w-full' : 'text-white/70 after:w-0 hover:text-white hover:after:w-full'}`
+  useEffect(() => {
+    if (!open) return
+    const k = (e) => e.key === 'Escape' && setOpen(false)
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', k)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', k) }
+  }, [open])
+
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition duration-300 ${scrolled || open ? 'border-b border-white/10 bg-burgundy/85 shadow-lg backdrop-blur-lg' : ''}`}>
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="flex items-center gap-3" aria-label="Aiman Ali home">
-          <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/30 bg-white/10 font-display text-2xl leading-none">AA</span>
-          <span className="leading-tight"><span className="block font-display text-2xl tracking-widest">AIMAN ALI</span><span className="block text-[11px] text-white/65">Graphic Designer &amp; Video Editor</span></span>
-        </Link>
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Main">
-          {nav.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={cls}>{l}</NavLink>)}
-          <Link to="/contact" className="btn btn-solid !px-5 !py-2">Hire Me</Link>
-        </nav>
-        <button className="rounded-full p-2 hover:bg-white/10 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>{open ? <X /> : <Menu />}</button>
-      </div>
+    <>
+      <header className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${scrolled && !open ? 'bg-burgundy/95 shadow-[0_1px_0_rgba(233,214,226,.18)] backdrop-blur' : ''}`}>
+        <div className="wrap flex h-[76px] items-center justify-between">
+          <Link to="/" className="flex items-center gap-3" aria-label={`${profile.name} — home`}>
+            <span className="grid h-11 w-11 place-items-center bg-soft font-display text-2xl leading-none text-burgundy">AA</span>
+            <span className="hidden leading-none sm:block"><span className="block font-display text-2xl tracking-widest">AIMAN ALI</span><span className="label mt-1 block text-[10px] text-accent">{profile.role}</span></span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn profile" className="hidden h-11 w-11 place-items-center border-2 border-soft/40 transition hover:bg-soft hover:text-ink sm:grid"><Linkedin size={17} /></a>
+            <Link to="/contact" className="btn btn-solid hidden !py-2.5 md:inline-flex">Hire Me</Link>
+            <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-menu" aria-label={open ? 'Close menu' : 'Open menu'}
+              className="flex h-11 items-center gap-3 border-2 border-soft/40 px-4 transition hover:bg-soft hover:text-ink">
+              <span className="label hidden sm:inline">{open ? 'Close' : 'Menu'}</span>{open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
       {open && (
-        <nav className="flex flex-col gap-5 px-6 pb-7 pt-2 md:hidden" aria-label="Mobile">
-          {nav.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={cls}>{l}</NavLink>)}
-        </nav>
+        <div id="site-menu" className="fixed inset-0 z-40 animate-fadeup overflow-y-auto bg-ink">
+          <div className="wrap grid min-h-full gap-12 pb-10 pt-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+            <nav aria-label="Main">
+              <ul>
+                {nav.map(([to, l], i) => (
+                  <li key={to}>
+                    <NavLink to={to} end={to === '/'}
+                      className={({ isActive }) => `group flex items-baseline gap-5 border-b border-white/10 py-2 font-display text-[clamp(3.2rem,9vw,6.5rem)] leading-none tracking-wide transition-all duration-300 hover:pl-4 hover:text-accent ${isActive ? 'text-accent' : ''}`}>
+                      <span className="label w-8 text-[11px] text-primary">0{i + 1}</span>{l}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="space-y-8 pb-2">
+              <div>
+                <p className="label text-accent">Get in touch</p>
+                <a href={`mailto:${profile.email}`} className="mt-3 flex items-center gap-2 break-all font-display text-3xl tracking-wide hover:text-accent">{profile.email}<ArrowUpRight size={22} className="shrink-0" /></a>
+                <p className="mt-2 font-light text-white/75">{profile.phone}</p>
+                <p className="font-light text-white/75">{profile.location}</p>
+              </div>
+              <Socials />
+            </div>
+          </div>
+        </div>
       )}
-    </header>
+    </>
   )
 }

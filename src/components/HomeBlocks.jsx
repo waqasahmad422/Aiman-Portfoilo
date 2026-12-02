@@ -1,68 +1,85 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { featured } from '../data'
-import { Reveal, CountUp } from './Shared'
-import { services } from '../data'
+import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { featured, services, tools, process } from '../data'
+import { Reveal, SectionHead, SkillIcon, Marquee } from './Shared'
 
-export function Stats() {
-  const s = [[3.88, 2, '', 'CGPA out of 4.0'], [8, 0, '', 'Design services'], [25, 0, '+', 'Projects shown'], [3, 0, '', 'Languages spoken']]
+export function ServicesMarquee() {
+  const words = [...services.map((s) => s[0]), 'Brand Identity', 'Motion & Cuts']
+  return <Marquee items={words} className="bg-soft text-burgundy" />
+}
+
+export function FeaturedStrip() {
+  const ref = useRef(null)
+  const go = (d) => ref.current?.scrollBy({ left: d * 420, behavior: 'smooth' })
   return (
-    <section className="mx-auto max-w-7xl px-5 sm:px-8">
-      <Reveal className="glass grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-white/15">
-        {s.map(([n, d, suf, l]) => (
-          <div key={l} className="px-6 py-8 text-center"><p className="font-display text-6xl leading-none text-grad"><CountUp to={n} decimals={d} suffix={suf} /></p><p className="mt-2 text-sm font-light text-white/75">{l}</p></div>
+    <section className="sec overflow-hidden bg-burgundy">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead n="03" label="Selected work" title="Featured Projects" className="!mb-10" />
+          <div className="mb-10 flex gap-3">
+            <button onClick={() => go(-1)} aria-label="Scroll left" className="grid h-12 w-12 place-items-center border-2 border-soft/40 transition hover:bg-soft hover:text-ink"><ArrowLeft size={18} /></button>
+            <button onClick={() => go(1)} aria-label="Scroll right" className="grid h-12 w-12 place-items-center border-2 border-soft/40 transition hover:bg-soft hover:text-ink"><ArrowRight size={18} /></button>
+          </div>
+        </div>
+      </div>
+      <div ref={ref} style={{ paddingInline: 'max(1.25rem, calc((100vw - 80rem) / 2 + 2rem))', scrollPaddingInline: 'max(1.25rem, calc((100vw - 80rem) / 2 + 2rem))' }} className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6" tabIndex={0} aria-label="Featured projects, scroll horizontally">
+        {featured.map((p, i) => (
+          <Link key={p.src} to="/portfolio" className="group w-[min(78vw,340px)] shrink-0 snap-start">
+            <div className="flex h-[min(70vw,420px)] items-center justify-center overflow-hidden border-2 border-white/15 bg-plum p-4 transition group-hover:border-accent">
+              <img src={p.src} alt={p.title} loading="lazy" className="max-h-full max-w-full object-contain transition duration-500 group-hover:scale-[1.04]" />
+            </div>
+            <div className="mt-4 flex items-start justify-between gap-3">
+              <div><p className="label text-[10px] text-accent">0{i + 1} · {p.category}</p><p className="mt-1 font-medium leading-snug">{p.title}</p></div>
+              <ArrowUpRight size={20} className="mt-1 shrink-0 text-accent transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </div>
+          </Link>
         ))}
-      </Reveal>
+      </div>
+      <div className="wrap mt-6"><Link to="/portfolio" className="btn btn-solid">View All Work <ArrowRight size={16} /></Link></div>
     </section>
   )
 }
 
-export function Marquee() {
-  const words = [...services.map((s) => s[0]), 'Brand Identity', 'Motion & Cuts']
-  const row = [...words, ...words]
+export function SkillsTeaser() {
   return (
-    <div aria-hidden className="overflow-hidden border-y border-white/10 bg-burgundy/30 py-5">
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-3xl tracking-widest text-white/80">
-        {row.map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-accent">✦</span></span>)}
+    <section className="sec bg-soft text-ink">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead light n="04" label="Toolkit" title="Tools I Work With" className="!mb-10" />
+          <Link to="/skills" className="btn btn-dark-line mb-10">All Skills <ArrowRight size={16} /></Link>
+        </div>
+        <Reveal>
+          <ul className="grid grid-cols-2 border-l border-t border-plum/25 sm:grid-cols-3 lg:grid-cols-6">
+            {tools.map(([id, name]) => (
+              <li key={id} className="group flex flex-col items-center gap-4 border-b border-r border-plum/25 px-4 py-8 text-center transition hover:bg-plum hover:text-soft">
+                <span className="bg-burgundy p-3"><span className="block scale-75"><SkillIcon id={id} /></span></span>
+                <span className="text-sm font-medium">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
-    </div>
+    </section>
   )
 }
 
 export function Process() {
-  const steps = [['01', 'Discover', 'Understand the brand, audience and goal before a single shape is drawn.'], ['02', 'Concept', 'Sketch directions and pick the idea that communicates most clearly.'], ['03', 'Design', 'Build it with deliberate typography, color and layout, then refine the details.'], ['04', 'Deliver', 'Export production-ready files for social, print or web, with revisions as needed.']]
   return (
-    <section className="section">
-      <Reveal className="mb-10"><p className="kicker">How I work</p><h2 className="mt-2 font-display text-6xl leading-none tracking-wide sm:text-7xl">My Creative Process</h2></Reveal>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map(([n, t, d], i) => (
-          <Reveal key={n} delay={i * 80}>
-            <div className="glass glass-hover h-full p-7">
-              <span className="font-display text-6xl leading-none text-accent/80">{n}</span>
-              <h3 className="mt-3 text-xl font-medium">{t}</h3>
-              <p className="mt-2 text-sm font-light leading-relaxed text-white/80">{d}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-export function Featured() {
-  return (
-    <section className="section">
-      <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div><p className="kicker">Selected work</p><h2 className="mt-2 font-display text-6xl leading-none tracking-wide sm:text-7xl">Featured Projects</h2></div>
-        <Link to="/portfolio" className="btn btn-ghost">View All Work <ArrowRight size={16} /></Link>
-      </Reveal>
-      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-        {featured.map((p) => (
-          <Link key={p.src} to="/portfolio" className="group relative mb-5 block break-inside-avoid overflow-hidden rounded-2xl shadow-glass">
-            <img src={p.src} alt={p.title} loading="lazy" className="block h-auto w-full transition duration-500 group-hover:scale-[1.04]" />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-burgundy/95 to-transparent p-5 opacity-0 transition duration-300 group-hover:opacity-100"><span className="block text-xs text-soft">{p.category}</span><span className="font-medium">{p.title}</span></span>
-          </Link>
-        ))}
+    <section className="sec bg-burgundy">
+      <div className="wrap">
+        <SectionHead n="03" label="How I work" title="From Brief to Final Files" sub="A simple four-step process so you always know what happens next." />
+        <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
+          {process.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 80}>
+              <li className="border-t-2 border-accent pt-5">
+                <span className="font-display text-7xl leading-none text-accent">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-4xl tracking-wide">{t}</h3>
+                <p className="mt-2 text-sm font-light leading-relaxed text-white/75">{d}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -70,12 +87,15 @@ export function Featured() {
 
 export function CTA() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
-      <Reveal className="glass relative overflow-hidden px-8 py-14 text-center sm:px-16">
-        <h2 className="mx-auto max-w-3xl font-display text-5xl leading-none tracking-wide sm:text-7xl">Let's create something extraordinary together.</h2>
-        <p className="mx-auto mt-4 max-w-xl font-light text-white/80">Have a logo, social media campaign or print project in mind? Send me the details.</p>
-        <Link to="/contact" className="btn btn-solid mt-8">Start a Project</Link>
-      </Reveal>
+    <section className="sec relative overflow-hidden bg-primary">
+      <div className="wrap relative text-center">
+        <p className="label text-soft">Have a project in mind?</p>
+        <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(3.5rem,11vw,9rem)] leading-[.88] tracking-wide">Let's work <span className="outline-text">together</span></h2>
+        <p className="mx-auto mt-6 max-w-lg font-light text-white/90">A logo, social media campaign or print project — send me the details and I'll get back to you.</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-4">
+          <Link to="/contact" className="btn btn-dark">Start a Project <ArrowRight size={16} /></Link>
+        </div>
+      </div>
     </section>
   )
 }

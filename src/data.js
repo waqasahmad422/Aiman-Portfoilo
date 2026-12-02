@@ -1,21 +1,24 @@
 // ---- Edit your contact details & links here ----
 export const profile = {
   name: 'Aiman Ali',
+  role: 'Graphic Designer & Video Editor',
   email: 'sayyedyair623@gmail.com',
   phone: '03138685282',
   whatsapp: 'https://wa.me/923138685282',
   location: 'Peshawar, KPK, Pakistan',
-  // TODO: replace '#' with real profile URLs
-  socials: { linkedin: '#', instagram: '#', facebook: '#', behance: '#' },
+  // LinkedIn comes from the QR code on your portfolio. Replace the other '#' links with real URLs.
+  socials: { linkedin: 'https://www.linkedin.com/in/aimanali1', instagram: '#', facebook: '#', behance: '#' },
 }
 
-export const nav = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/portfolio', 'Portfolio'], ['/contact', 'Contact']]
+export const nav = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/skills', 'Skills'], ['/portfolio', 'Portfolio'], ['/contact', 'Contact']]
 
 export const education = [
   { year: '2020', title: 'Matriculation — SSC', place: 'GGHS Ocha Wala Shabqadar', note: 'Marks: 889 / 1100 (80.8%)' },
   { year: '2022', title: 'Intermediate — FA', place: 'BISE Peshawar', note: 'Marks: 869 / 1100 (79%)' },
   { year: '2025', title: 'Associate Degree in Political Science', place: 'Bacha Khan University, Charsadda, Pakistan', note: 'CGPA: 3.88 / 4.0 — Distinction' },
 ]
+
+export const certification = { title: 'Graphic Designing Certificate', place: 'Arfa Karim Technology Incubator, Peshawar', length: '3 months — fully certified', date: 'Sep 19, 2025' }
 
 export const services = [
   ['Logo & Branding Design', 'Memorable marks and identity systems that make a business recognisable.', 'Shapes'],
@@ -26,6 +29,30 @@ export const services = [
   ['Web Layout Design', 'Website layouts planned around clarity, hierarchy and flow.', 'Monitor'],
   ['Typography', 'Type-led layouts with strong rhythm and readable hierarchy.', 'Type'],
   ['Video Editing', 'Cuts, pacing and motion that turn raw footage into a story.', 'Clapperboard'],
+]
+
+export const tools = [['ai', 'Adobe Illustrator'], ['ps', 'Adobe Photoshop'], ['pr', 'Adobe Premiere Pro'], ['canva', 'Canva'], ['corel', 'CorelDRAW'], ['office', 'MS Office']]
+
+// Skills page content. 'use' lines are short descriptions — edit to match your real workflow.
+export const toolGroups = [
+  { title: 'Design & Illustration', icon: 'PenTool', items: [['ai', 'Adobe Illustrator', 'Logos, vector artwork, brand marks'], ['ps', 'Adobe Photoshop', 'Social posts, photo edits, ad creatives'], ['corel', 'CorelDRAW', 'Print layouts and vector design'], ['canva', 'Canva', 'Quick social content and templates']] },
+  { title: 'Video & Office', icon: 'Clapperboard', items: [['pr', 'Adobe Premiere Pro', 'Cutting, pacing and finishing video'], ['office', 'MS Office', 'Documents, presentations and spreadsheets']] },
+]
+export const designSkills = ['Logo & Branding', 'Typography', 'Social Media Design', 'Print Design', 'Packaging Design', 'Web Layout Design', 'Video Editing', 'Layout & Composition']
+// Taken from the bio on the About page.
+export const strengths = [
+  ['Analytical thinking', 'Research and analysis skills from a Political Science degree, applied to design problems.'],
+  ['Communication', 'Clear, strong communication with clients and teammates.'],
+  ['Collaboration', 'A collaborative spirit and comfort working with others.'],
+  ['Adaptability', 'Able to adjust quickly in fast-paced environments.'],
+]
+
+// Generic working process — edit the wording to match how you actually work.
+export const process = [
+  ['Discover', 'Understand the brand, audience and goal before a single shape is drawn.'],
+  ['Concept', 'Sketch directions and pick the idea that communicates most clearly.'],
+  ['Design', 'Build it with deliberate typography, color and layout, then refine the details.'],
+  ['Deliver', 'Export production-ready files for social, print or web, with revisions as needed.'],
 ]
 
 export const languages = [['English', 'Proficient'], ['Urdu', 'Fluent'], ['Pashto', 'Native']]

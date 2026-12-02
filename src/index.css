@@ -2,31 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body {
-  @apply font-body text-white antialiased;
-  background: linear-gradient(180deg, #8f5079 0%, #753653 30%, #521D3C 65%, #350D27 100%) fixed;
-  min-height: 100vh;
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
-
-::selection { background: #B7799B; color: #350D27; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { @apply bg-burgundy font-body text-white antialiased; }
+::selection { background: #B7799B; color: #270317; }
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #350D27; }
-::-webkit-scrollbar-thumb { background: #98577E; border-radius: 99px; border: 2px solid #350D27; }
-:focus-visible { outline: 2px solid #E9D6E2; outline-offset: 3px; }
+::-webkit-scrollbar-track { background: #270317; }
+::-webkit-scrollbar-thumb { background: #98577E; border: 2px solid #270317; }
+:focus-visible { outline: 2px solid #B7799B; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
 
 @layer components {
-  .glass-hover { position: relative; overflow: hidden; }
-  .glass-hover::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(233,214,226,.22) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s ease; }
-  .glass-hover:hover::after { transform: translateX(120%); }
-  .text-grad { background: linear-gradient(90deg, #fff, #E9D6E2 50%, #B7799B); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .glass { @apply rounded-3xl border border-white/15 bg-gradient-to-b from-white/[.14] to-white/[.06] shadow-glass backdrop-blur-md; }
-  .glass-hover { @apply transition duration-300 hover:-translate-y-1.5 hover:bg-white/[.16] hover:border-white/30; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft; }
-  .btn-solid { @apply bg-white text-plum hover:bg-soft hover:-translate-y-0.5; }
-  .btn-ghost { @apply border border-white/60 text-white hover:bg-white/15 hover:-translate-y-0.5; }
-  .section { @apply relative mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24; }
-  .kicker { @apply text-sm font-medium tracking-[.2em] text-soft; }
-  .bar-label { @apply border-l-2 border-white/80 pl-4; }
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .sec { @apply py-20 md:py-28; }
+  .label { @apply font-alt text-[12px] font-semibold uppercase tracking-[.22em]; }
+  .outline-text { -webkit-text-stroke: 1.5px #E9D6E2; color: transparent; }
+  .outline-ink { -webkit-text-stroke: 1.5px #521D3C; color: transparent; }
+  .btn { @apply inline-flex items-center justify-center gap-3 border-2 px-7 py-3.5 font-alt text-[13px] font-semibold uppercase tracking-[.16em] transition duration-300; }
+  .btn-solid { @apply border-soft bg-soft text-ink hover:border-accent hover:bg-accent; }
+  .btn-line { @apply border-soft/50 text-white hover:border-soft hover:bg-soft hover:text-ink; }
+  .btn-dark { @apply border-burgundy bg-burgundy text-soft hover:border-plum hover:bg-plum; }
+  .btn-dark-line { @apply border-burgundy/40 text-burgundy hover:border-burgundy hover:bg-burgundy hover:text-soft; }
+  .input { @apply w-full border-0 border-b-2 border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/45 focus:border-plum; }
 }

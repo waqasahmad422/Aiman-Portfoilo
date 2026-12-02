@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { img } from '../data'
+import { Linkedin, Instagram, Facebook, Palette } from 'lucide-react'
+import { profile } from '../data'
 
 export function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setShown(true), io.disconnect()), { threshold: 0.12 })
+    if (typeof IntersectionObserver === 'undefined') { setShown(true); return }
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setShown(true), io.disconnect()), { threshold: 0.1 })
     ref.current && io.observe(ref.current)
     return () => io.disconnect()
   }, [])
@@ -17,34 +19,38 @@ export function Reveal({ children, className = '', delay = 0 }) {
   )
 }
 
-// Lettering cropped from the original slides (white on transparent) or plain display text.
-export function SectionTitle({ file, text, className = '' }) {
+// Section heading: small numbered label, big Bebas title, optional intro. `light` = on the pale plum background.
+export function SectionHead({ n, label, title, sub, light = false, className = '' }) {
   return (
-    <Reveal className={`mb-12 ${className}`}>
-      {file ? (
-        <h2 className="flex"><img src={img(file)} alt={text} className="h-14 w-auto max-w-full sm:h-20 md:h-24" /></h2>
-      ) : (
-        <h2 className="font-display text-6xl leading-none tracking-wide sm:text-8xl">{text}</h2>
-      )}
-      <span className="mt-4 block h-[3px] w-24 rounded bg-gradient-to-r from-white to-accent" />
+    <Reveal className={`mb-12 md:mb-16 ${className}`}>
+      <p className={`label flex items-center gap-3 ${light ? 'text-primary' : 'text-accent'}`}><span>{n}</span><span className={`h-px w-12 ${light ? 'bg-primary' : 'bg-accent'}`} />{label}</p>
+      <h2 className={`mt-4 max-w-4xl font-display text-6xl leading-[.9] tracking-wide sm:text-8xl ${light ? 'text-plum' : ''}`}>{title}</h2>
+      {sub && <p className={`mt-5 max-w-xl font-light leading-relaxed ${light ? 'text-ink/75' : 'text-white/80'}`}>{sub}</p>}
     </Reveal>
   )
 }
 
-export function Background() {
-  const dots = Array.from({ length: 28 }, (_, i) => ({ l: (i * 37) % 100, t: (i * 53) % 100, d: (i % 7) * 0.8, s: 2 + (i % 3) }))
+export function Marquee({ items, className = '' }) {
+  const row = [...items, ...items]
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#E9D6E2" strokeWidth="1">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path key={i} className="animate-drift" strokeDasharray="300 300" opacity={0.5 - i * 0.06}
-            d={`M-100 ${700 - i * 90} C 300 ${300 + i * 60}, 700 ${1000 - i * 70}, 1700 ${200 + i * 110}`} />
-        ))}
-        <path d="M-50 150 C 400 -50, 900 450, 1650 80" opacity=".35" />
-      </svg>
-      {dots.map((d, i) => (
-        <span key={i} className="absolute animate-twinkle rounded-full bg-soft"
-          style={{ left: `${d.l}%`, top: `${d.t}%`, width: d.s, height: d.s, animationDelay: `${d.d}s`, boxShadow: '0 0 8px 2px rgba(233,214,226,.6)' }} />
+    <div aria-hidden className={`overflow-hidden py-5 ${className}`}>
+      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-3xl tracking-widest">
+        {row.map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-primary">✦</span></span>)}
+      </div>
+    </div>
+  )
+}
+
+export function Socials({ size = 18, className = '', tone = 'dark' }) {
+  const all = [[Linkedin, 'LinkedIn', profile.socials.linkedin], [Instagram, 'Instagram', profile.socials.instagram], [Facebook, 'Facebook', profile.socials.facebook], [Palette, 'Behance', profile.socials.behance]]
+  const live = all.filter(([, , href]) => href && href !== '#') // icons without a real URL stay hidden
+  if (!live.length) return null
+  const cls = tone === 'dark' ? 'border-soft/40 hover:bg-soft hover:text-ink' : 'border-burgundy/40 hover:bg-burgundy hover:text-soft'
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      {live.map(([Icon, label, href]) => (
+        <a key={label} href={href} target="_blank" rel="noreferrer noopener" aria-label={label}
+          className={`grid h-11 w-11 place-items-center border-2 transition ${cls}`}><Icon size={size} /></a>
       ))}
     </div>
   )
@@ -79,15 +85,18 @@ export function CountUp({ to, decimals = 0, suffix = '' }) {
   const [v, setV] = useState(0)
   useEffect(() => {
     const el = ref.current
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduce || typeof IntersectionObserver === 'undefined') { setV(to); return }
+    let raf
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
       const t0 = performance.now()
-      const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); setV(to * (1 - Math.pow(1 - k, 3))); k < 1 && requestAnimationFrame(tick) }
-      requestAnimationFrame(tick)
+      const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); setV(to * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(tick) }
+      raf = requestAnimationFrame(tick)
     }, { threshold: 0.4 })
     io.observe(el)
-    return () => io.disconnect()
+    return () => { io.disconnect(); cancelAnimationFrame(raf) }
   }, [to])
   return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>
 }
