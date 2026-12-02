@@ -3,7 +3,7 @@ import { Reveal, SectionHead } from './Shared'
 
 export default function LangHobbies() {
   return (
-    <section className="sec bg-burgundy">
+    <section className="sec bg-burgundy/35">
       <div className="wrap">
         <SectionHead n="03" label="Beyond work" title="Languages & Hobbies" />
         <div className="grid gap-12 lg:grid-cols-2">

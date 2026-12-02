@@ -13,7 +13,7 @@ export function FeaturedStrip() {
   const ref = useRef(null)
   const go = (d) => ref.current?.scrollBy({ left: d * 420, behavior: 'smooth' })
   return (
-    <section className="sec overflow-hidden bg-burgundy">
+    <section className="sec overflow-hidden">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead n="03" label="Selected work" title="Featured Projects" className="!mb-10" />
@@ -43,7 +43,7 @@ export function FeaturedStrip() {
 
 export function SkillsTeaser() {
   return (
-    <section className="sec bg-soft text-ink">
+    <section className="sec bg-gradient-to-b from-soft via-soft to-blush/70 text-ink">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead light n="04" label="Toolkit" title="Tools I Work With" className="!mb-10" />
@@ -66,7 +66,7 @@ export function SkillsTeaser() {
 
 export function Process() {
   return (
-    <section className="sec bg-burgundy">
+    <section className="sec bg-burgundy/35">
       <div className="wrap">
         <SectionHead n="03" label="How I work" title="From Brief to Final Files" sub="A simple four-step process so you always know what happens next." />
         <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
@@ -87,7 +87,7 @@ export function Process() {
 
 export function CTA() {
   return (
-    <section className="sec relative overflow-hidden bg-primary">
+    <section className="sec relative overflow-hidden bg-gradient-to-br from-primary via-secondary to-plum">
       <div className="wrap relative text-center">
         <p className="label text-soft">Have a project in mind?</p>
         <h2 className="mx-auto mt-4 max-w-5xl font-display text-[clamp(3.5rem,11vw,9rem)] leading-[.88] tracking-wide">Let's work <span className="outline-text">together</span></h2>

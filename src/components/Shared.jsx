@@ -100,3 +100,21 @@ export function CountUp({ to, decimals = 0, suffix = '' }) {
   }, [to])
   return <span ref={ref}>{v.toFixed(decimals)}{suffix}</span>
 }
+
+// Slide-style decoration: faint animated curves + glowing particles (fixed behind all pages).
+export function Background() {
+  const dots = Array.from({ length: 26 }, (_, i) => ({ l: (i * 37) % 100, t: (i * 53) % 100, d: (i % 7) * 0.8, s: 2 + (i % 3) }))
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" style={{ background: 'linear-gradient(180deg, #8f5079 0%, #753653 28%, #521D3C 62%, #350D27 100%)' }}>
+      <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#E9D6E2" strokeWidth="1">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={i} className="animate-drift" strokeDasharray="300 300" opacity={0.5 - i * 0.06} d={`M-100 ${700 - i * 90} C 300 ${300 + i * 60}, 700 ${1000 - i * 70}, 1700 ${200 + i * 110}`} />
+        ))}
+        <path d="M-50 150 C 400 -50, 900 450, 1650 80" opacity=".35" />
+      </svg>
+      {dots.map((d, i) => (
+        <span key={i} className="absolute animate-twinkle rounded-full bg-soft" style={{ left: `${d.l}%`, top: `${d.t}%`, width: d.s, height: d.s, animationDelay: `${d.d}s`, boxShadow: '0 0 8px 2px rgba(233,214,226,.6)' }} />
+      ))}
+    </div>
+  )
+}

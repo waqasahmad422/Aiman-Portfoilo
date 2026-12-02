@@ -20,11 +20,11 @@ function Stats() {
 export default function About({ teaser = false }) {
   const b = 'font-semibold text-plum'
   return (
-    <section className="sec bg-soft text-ink">
+    <section className="sec bg-gradient-to-b from-soft via-soft to-blush/70 text-ink">
       <div className="wrap grid items-center gap-14 lg:grid-cols-[.8fr_1.2fr]">
         <Reveal className="relative mx-auto w-full max-w-md">
           <div aria-hidden className="absolute -bottom-4 -right-4 h-full w-full bg-primary" />
-          <div className="relative bg-plum p-8">
+          <div className="relative bg-plum p-6">
             <img src={img('camera.png')} width="580" height="700" loading="lazy" alt="Pink digital camera framing a character illustration of Aiman" className="animate-float" />
           </div>
         </Reveal>

@@ -4,7 +4,7 @@ import { Reveal, SectionHead } from './Shared'
 
 export default function Education() {
   return (
-    <section className="sec bg-plum">
+    <section className="sec bg-burgundy/35">
       <div className="wrap">
         <SectionHead n="02" label="Background" title="Education & Certification" />
         <Reveal>

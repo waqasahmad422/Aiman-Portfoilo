@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Aiman Ali logo mark">
+<defs>
+  <linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#98577E"/><stop offset=".55" stop-color="#521D3C"/><stop offset="1" stop-color="#350D27"/></linearGradient>
+</defs>
+<rect width="200" height="200" rx="44" fill="url(#gi)"/>
+<path d="M-10 150 C 40 90, 110 170, 215 70" fill="none" stroke="#E9D6E2" stroke-opacity=".14" stroke-width="2"/>
+<path d="M-10 175 C 50 120, 120 190, 215 100" fill="none" stroke="#E9D6E2" stroke-opacity=".10" stroke-width="2"/>
+<path d="M58 152 L100 48 L142 152" fill="none" stroke="#E9D6E2" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 120 C 90 96, 110 144, 128 120" fill="none" stroke="#B7799B" stroke-width="8" stroke-linecap="round"/>
+<g stroke="#350D27" stroke-width="3" fill="#E9D6E2"><rect x="64" y="112" width="15" height="15" rx="2"/><rect x="121" y="112" width="15" height="15" rx="2"/></g>
+<circle cx="100" cy="48" r="9" fill="#B7799B" stroke="#E9D6E2" stroke-width="3"/>
+<circle cx="100" cy="48" r="3" fill="#350D27"/>
+</svg>

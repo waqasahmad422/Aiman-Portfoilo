@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { @apply bg-burgundy font-body text-white antialiased; }
+body { @apply font-body text-white antialiased; background-color: #521D3C; }
 ::selection { background: #B7799B; color: #270317; }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #270317; }
@@ -15,6 +15,7 @@ body { @apply bg-burgundy font-body text-white antialiased; }
 }
 
 @layer components {
+  .glass { @apply border border-white/20 bg-gradient-to-b from-white/[.16] to-white/[.06] shadow-[0_18px_50px_-18px_rgba(20,0,12,.7)] backdrop-blur-md; }
   .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
   .sec { @apply py-20 md:py-28; }
   .label { @apply font-alt text-[12px] font-semibold uppercase tracking-[.22em]; }

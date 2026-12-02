@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom
 import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import { Background } from './components/Shared'
 import { Home, AboutPage, ServicesPage, SkillsPage, PortfolioPage, ContactPage } from './pages/Pages'
 
 function Chrome() {
@@ -22,7 +23,7 @@ function Chrome() {
 
 function Layout() {
   const { pathname } = useLocation()
-  return (<><Chrome /><Navbar /><main key={pathname} className="animate-fadeup"><Outlet /></main><Footer /></>)
+  return (<><Background /><Chrome /><Navbar /><main key={pathname} className="animate-fadeup"><Outlet /></main><Footer /></>)
 }
 
 export default function App() {

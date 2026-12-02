@@ -22,7 +22,7 @@ export default function Gallery() {
 
   const item = open !== null ? list[open] : null
   return (
-    <section className="sec !pt-10 bg-burgundy">
+    <section className="sec !pt-10">
       <div className="wrap">
         <div className="mb-10 flex flex-wrap gap-x-8 gap-y-3 border-b border-white/15" role="group" aria-label="Filter projects by category">
           {categories.map((c) => (

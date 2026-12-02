@@ -8,7 +8,7 @@ const Icons = { Shapes, Printer, PenTool, Smartphone, Package, Monitor, Type, Cl
 export default function Services({ limit, home = false }) {
   const list = limit ? services.slice(0, limit) : services
   return (
-    <section className="sec bg-plum">
+    <section className="sec bg-burgundy/35">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead n="02" label="Services" title={home ? 'What I Do' : 'My Services'} sub="Design that is clear, consistent and built to be used — from a single logo to a full social campaign." className="!mb-12" />

@@ -3,7 +3,7 @@ import { Reveal, SectionHead, SkillIcon } from './Shared'
 
 export function ToolGroups() {
   return (
-    <section className="sec bg-soft text-ink">
+    <section className="sec bg-gradient-to-b from-soft via-soft to-blush/70 text-ink">
       <div className="wrap">
         <SectionHead light n="01" label="Software" title="Tools & Software" sub="The programs I use every day, grouped by the kind of work they do." />
         <div className="space-y-14">
@@ -31,7 +31,7 @@ export function ToolGroups() {
 
 export function DesignSkills() {
   return (
-    <section className="sec bg-plum">
+    <section className="sec bg-burgundy/35">
       <div className="wrap">
         <SectionHead n="02" label="Craft" title="Design Skills" sub="What I can deliver, from first sketch to final files." />
         <Reveal>
@@ -46,7 +46,7 @@ export function DesignSkills() {
 
 export function Strengths() {
   return (
-    <section className="sec bg-burgundy">
+    <section className="sec">
       <div className="wrap">
         <SectionHead n="03" label="Working style" title="Professional Strengths" />
         <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">

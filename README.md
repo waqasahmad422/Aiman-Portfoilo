@@ -15,3 +15,7 @@
 ## Redesign notes
 - Same plum palette and Bebas Neue / Poppins / Inter type; fonts are now self-hosted via @fontsource (no Google Fonts request).
 - Layout language: flat colour blocks, sharp-edged cards, full-screen menu, indexed services list, horizontal featured strip, side-panel project viewer.
+
+## Notes
+- The site always opens on Home. To keep deep links such as `/#/contact`, set `START_ON_HOME = false` in `src/main.jsx`.
+- Colors come from the portfolio slides (see `tailwind.config.js`). The page gradient and curved lines live in `Background` in `src/components/Shared.jsx`.

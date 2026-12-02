@@ -7,7 +7,7 @@ export default function PageHeader({ title, sub, crumb }) {
   const words = title.split(' ')
   const last = words.pop()
   return (
-    <header className="relative overflow-hidden border-b border-white/10 bg-burgundy pb-14 pt-40 md:pb-20 md:pt-48">
+    <header className="relative overflow-hidden border-b border-white/10 pb-14 pt-40 md:pb-20 md:pt-48">
       <div className="wrap relative">
         <Reveal>
           <nav aria-label="Breadcrumb" className="label text-[11px] text-white/65"><Link to="/" className="hover:text-white">Home</Link> <span className="mx-2 text-accent" aria-hidden>/</span> <span aria-current="page" className="text-accent">{crumb || title}</span></nav>

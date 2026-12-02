@@ -23,7 +23,7 @@ export default function Contact() {
     setSent(true)
   }
   return (
-    <section className="bg-burgundy pb-20 pt-36 md:pb-28 md:pt-44">
+    <section className="pb-20 pt-36 md:pb-28 md:pt-44">
       <div className="wrap grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <Reveal>
           <p className="label flex items-center gap-3 text-accent"><span className="h-px w-12 bg-accent" />Contact</p>
