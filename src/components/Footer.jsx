@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="overflow-hidden bg-gradient-to-b from-burgundy/70 to-ink">
       <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_.7fr_1fr_1.2fr]">
         <div>
-          <div className="flex items-center gap-3"><img src={`${import.meta.env.BASE_URL}logo-icon.svg`} alt="" width="44" height="44" className="h-11 w-11" /><span className="font-display text-3xl tracking-widest">AIMAN ALI</span></div>
+          <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center bg-soft font-display text-2xl text-burgundy">AA</span><span className="font-display text-3xl tracking-widest">AIMAN ALI</span></div>
           <p className="mt-5 max-w-xs text-sm font-light leading-relaxed text-white/70">Graphic designer and video editor specializing in logo design, branding and creative digital content. Certified at Arfa Karim Technology Incubator, Peshawar.</p>
           <Socials size={17} className="mt-6" />
         </div>

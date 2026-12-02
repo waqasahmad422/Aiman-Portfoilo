@@ -27,7 +27,7 @@ export default function Navbar() {
       <header className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${scrolled && !open ? 'bg-burgundy/95 shadow-[0_1px_0_rgba(233,214,226,.18)] backdrop-blur' : ''}`}>
         <div className="wrap flex h-[76px] items-center justify-between">
           <Link to="/" className="flex items-center gap-3" aria-label={`${profile.name} — home`}>
-            <img src={`${import.meta.env.BASE_URL}logo-icon.svg`} alt="" width="44" height="44" className="h-11 w-11" />
+            <span className="grid h-11 w-11 place-items-center bg-soft font-display text-2xl leading-none text-burgundy">AA</span>
             <span className="hidden leading-none sm:block"><span className="block font-display text-2xl tracking-widest">AIMAN ALI</span><span className="label mt-1 block text-[10px] text-accent">{profile.role}</span></span>
           </Link>
           <div className="flex items-center gap-3">

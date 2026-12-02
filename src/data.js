@@ -7,7 +7,12 @@ export const profile = {
   whatsapp: 'https://wa.me/923138685282',
   location: 'Peshawar, KPK, Pakistan',
   // LinkedIn comes from the QR code on your portfolio. Replace the other '#' links with real URLs.
-  socials: { linkedin: 'https://www.linkedin.com/in/aimanali1', instagram: 'https://www.instagram.com/p/DZchc_6k2-U/', facebook: '#', behance: '#' },
+  socials: {
+    linkedin: 'https://www.linkedin.com/in/aimanali1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
+    instagram: 'https://www.instagram.com/muhammad566929?exln=Z21iOHFtdTMzNGp1',
+    facebook: '#', // not added yet (icon stays hidden)
+    behance: '#', // not added yet (icon stays hidden)
+  },
 }
 
 export const nav = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/skills', 'Skills'], ['/portfolio', 'Portfolio'], ['/contact', 'Contact']]
